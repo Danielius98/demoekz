@@ -5,68 +5,186 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:Modul_2"
         mc:Ignorable="d"
-        Title="Товары" Height="850" Width="1500" FontSize="20">
+        Title="Каталог товаров" Height="850" Width="1500" FontSize="16"
+        Background="#F5F5F5">
     <DockPanel>
-        <DockPanel Margin="5" DockPanel.Dock="Top">
-            <TextBlock DockPanel.Dock="Right">
-                <Run Text="Добро пожаловать "/>
-                <Run Name="RunUserName"/>
-            </TextBlock>
-            <Button Content="Выход" 
-                    Click="ButtonExit"
-                    Width="100"/>
-            <StackPanel>
-
-            </StackPanel>
-        </DockPanel>
-        <StackPanel Orientation="Horizontal"
-                    DockPanel.Dock="Top"
-                    Margin="5"
-                    Visibility="Collapsed"
-                    Name="PanelFind">
-            <TextBox Name="BoxFind" Width="150"/>
-            <Label Content="Поиск"/>
-            <RadioButton Content="по возрастанию"
-                         Name="RadioUpp" 
-                         VerticalAlignment="Center"
-                         />
-            <RadioButton Content="по убыванию"
-                         Name="RadioDown"
-                         VerticalAlignment="Center"
-                         Margin="5 0 0 0"
-                         />
-            <ComboBox Width="180" 
-                      SelectedIndex="0"
-                      Name="ComboSuppliers"
-                      Margin="5 0 0 0">
-                <ComboBoxItem>
-                    все поставщики
-                </ComboBoxItem>
-            </ComboBox>
-        </StackPanel>
-        <StackPanel DockPanel.Dock="Bottom"
-                    Margin="5"
-                    Orientation="Horizontal">
-            <StackPanel Orientation="Horizontal"
+        <!-- Верхняя панель с приветствием и выходом -->
+        <Border DockPanel.Dock="Top" 
+                Background="#2196F3" 
+                Padding="15,10"
+                Margin="0,0,0,5">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <TextBlock Grid.Column="0" 
+                           VerticalAlignment="Center"
+                           Foreground="White"
+                           FontSize="18"
+                           FontWeight="SemiBold">
+                    <Run Text="Добро пожаловать, "/>
+                    <Run Name="RunUserName" FontWeight="Bold"/>
+                </TextBlock>
+                
+                <Button Grid.Column="1"
+                        Content="Выход" 
+                        Click="ButtonExit"
+                        Width="120" 
+                        Height="35"
+                        Background="#f44336"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
+                        Padding="10,0"/>
+            </Grid>
+        </Border>
+        
+        <!-- Панель поиска, фильтрации и сортировки -->
+        <Border DockPanel.Dock="Top"
+                Background="White"
+                Padding="15,10"
+                Margin="0,0,0,5"
+                Visibility="Collapsed"
+                Name="PanelFind">
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+                
+                <!-- Поиск -->
+                <StackPanel Grid.Column="0" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <Label Content="Поиск:" 
+                           VerticalAlignment="Center" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,10,0"/>
+                    <TextBox Name="BoxFind" 
+                             Width="250" 
+                             Height="35"
+                             FontSize="14"
+                             Padding="10,5"
+                             VerticalContentAlignment="Center"
+                             BorderBrush="#CCCCCC"
+                             BorderThickness="1"/>
+                </StackPanel>
+                
+                <!-- Сортировка -->
+                <StackPanel Grid.Column="1" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,20,0">
+                    <Label Content="Сортировка:" 
+                           VerticalAlignment="Center" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,10,0"/>
+                    <RadioButton Content="По возрастанию цены"
+                                 Name="RadioUpp" 
+                                 VerticalAlignment="Center"
+                                 Margin="5,0"
+                                 FontSize="14"/>
+                    <RadioButton Content="По убыванию цены"
+                                 Name="RadioDown"
+                                 VerticalAlignment="Center"
+                                 Margin="5,0"
+                                 FontSize="14"/>
+                </StackPanel>
+                
+                <!-- Фильтр по поставщикам -->
+                <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center">
+                    <Label Content="Поставщик:" 
+                           VerticalAlignment="Center" 
+                           FontWeight="SemiBold"
+                           Margin="0,0,10,0"/>
+                    <ComboBox Width="200" 
+                              Height="35"
+                              SelectedIndex="0"
+                              Name="ComboSuppliers"
+                              FontSize="14"
+                              Padding="5"
+                              VerticalContentAlignment="Center"
+                              BorderBrush="#CCCCCC"
+                              BorderThickness="1">
+                        <ComboBoxItem Content="Все поставщики"/>
+                    </ComboBox>
+                </StackPanel>
+            </Grid>
+        </Border>
+        
+        <!-- Нижняя панель с кнопками управления -->
+        <Border DockPanel.Dock="Bottom"
+                Background="White"
+                Padding="15,10"
+                Margin="0,5,0,0">
+            <StackPanel Orientation="Horizontal">
+                <!-- Кнопки CRUD для админа -->
+                <StackPanel Orientation="Horizontal"
+                            Visibility="Collapsed"
+                            Name="PanelCRUD">
+                    <Button Content="Добавить товар"
+                            Click="ButtonAddProduct"
+                            Width="180"
+                            Height="40"
+                            Background="#4CAF50"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            Margin="0,0,10,0"/>
+                    <Button Content="✖ Удалить товар"
+                            Click="ButtonRemoveProduct"
+                            Width="180"
+                            Height="40"
+                            Background="#f44336"
+                            Foreground="White"
+                            BorderThickness="0"
+                            FontSize="14"
+                            FontWeight="SemiBold"
+                            Cursor="Hand"
+                            Margin="0,0,10,0"/>
+                </StackPanel>
+                
+                <!-- Кнопка списка заказов -->
+                <Button Content="Список заказов"
+                        Click="ButtonListRequest"
+                        Width="180"
+                        Height="40"
+                        Background="#FF9800"
+                        Foreground="White"
+                        BorderThickness="0"
+                        FontSize="14"
+                        FontWeight="SemiBold"
+                        Cursor="Hand"
                         Visibility="Collapsed"
-                        Name="PanelCRUD">
-                <Button Content="Добавить товар"
-                        Click="ButtonAddProduct"
-                        Width="160"/>
-                <Button Content="Удалить товар"
-                        Click="ButtonRemoveProduct"
-                        Width="160"
-                        Margin="5 0 0 0"/>
+                        Name="ButtonOrder"/>
             </StackPanel>
-            <Button Content="Список заказов"
-                    Click="ButtonListRequest"
-                    Width="160"
-                    Margin="5 0 0 0"
-                    Visibility="Collapsed"
-                    Name="ButtonOrder"/>
-        </StackPanel>
-        <StackPanel>
-            <ListBox Name="BoxProducts" Height="680"/>
-        </StackPanel>
+        </Border>
+        
+        <!-- Список товаров -->
+        <Border Margin="5,0,5,5"
+                Background="White"
+                BorderBrush="#E0E0E0"
+                BorderThickness="1"
+                CornerRadius="3">
+            <ScrollViewer VerticalScrollBarVisibility="Auto" 
+                          HorizontalScrollBarVisibility="Disabled">
+                <ListBox Name="BoxProducts" 
+                         BorderThickness="0"
+                         Background="Transparent"
+                         Padding="5">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Margin" Value="0,2"/>
+                            <Setter Property="Padding" Value="0"/>
+                            <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </ScrollViewer>
+        </Border>
     </DockPanel>
 </Window>

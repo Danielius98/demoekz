@@ -12,20 +12,44 @@ namespace Modul_2.ViewControllers
             InitializeComponent();
             DataContext = product;
 
-            if(product.Discount > 15)
+            // Настройка скидки
+            if (product.Discount > 15)
             {
-                BoxDiscont.Background = new BrushConverter().ConvertFrom("#2E8B57") as SolidColorBrush;
+                BoxDiscont.Background = new BrushConverter().ConvertFrom("#4CAF50") as SolidColorBrush;
+                BoxDiscont.Visibility = Visibility.Visible;
             }
-            if(product.Discount > 0)
+            else if (product.Discount > 0)
             {
-                BoxPrice.Foreground = Brushes.Red;
-                BoxPrice.TextDecorations.Add(TextDecorations.Strikethrough);
+                BoxDiscont.Background = new BrushConverter().ConvertFrom("#FF9800") as SolidColorBrush;
+                BoxDiscont.Visibility = Visibility.Visible;
+            }
+            else
+            {
+                BoxDiscont.Visibility = Visibility.Collapsed;
+            }
 
-                BoxNewPrice.Text = (product.Price * (1 - product.Discount / 100.0)).ToString();
-            }
-            if(product.Count == 0)
+            // Настройка цены со скидкой
+            if (product.Discount > 0)
             {
-                BoxCount.Foreground = Brushes.Blue;
+                BoxPrice.Foreground = Brushes.Gray;
+                BoxPrice.TextDecorations.Add(TextDecorations.Strikethrough);
+                
+                double newPrice = product.Price * (1 - product.Discount / 100.0);
+                BoxNewPrice.Text = $"{newPrice:F2} ₽";
+            }
+            else
+            {
+                BoxPrice.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#2196F3"));
+            }
+
+            // Настройка количества
+            if (product.Count == 0)
+            {
+                BoxCount.Foreground = Brushes.Red;
+            }
+            else if (product.Count < 5)
+            {
+                BoxCount.Foreground = new SolidColorBrush((Color)ColorConverter.ConvertFromString("#FF9800"));
             }
         }
     }

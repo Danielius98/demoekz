@@ -1,4 +1,6 @@
-﻿using Modul_2.Models;
+﻿using Modul_2.Data;
+using Modul_2.Models;
+using System.Linq;
 using System.Windows;
 
 namespace Modul_2.Windows
@@ -16,23 +18,36 @@ namespace Modul_2.Windows
                 !string.IsNullOrWhiteSpace(BoxPass.Text) &&
                 !string.IsNullOrWhiteSpace(BoxName.Text))
             {
-                string login = AppContext.Users.FirstOrDefault(q => q.Login == BoxLogin.Text)?.Login;
+                var existingUser = AppContext.DbContext.Users.FirstOrDefault(q => q.Login == BoxLogin.Text);
 
-                if (login != null)
+                if (existingUser != null)
                 {
                     MessageBox.Show("Данный логин занят");
                 }
                 else
                 {
+                    var userRole = AppContext.DbContext.Roles.FirstOrDefault(q => q.Name == "Пользователь");
+                    if (userRole == null)
+                    {
+                        MessageBox.Show("Ошибка: роль 'Пользователь' не найдена");
+                        return;
+                    }
+
+                    var maxId = AppContext.DbContext.Users.Any() 
+                        ? AppContext.DbContext.Users.Max(u => u.Id) 
+                        : 0;
+
                     User user = new()
                     {
-                        Id = AppContext.Users.Count + 1,
+                        Id = maxId + 1,
                         Name = BoxName.Text,
                         Password = BoxPass.Text,
                         Login = BoxLogin.Text,
-                        Role = AppContext.Roles.FirstOrDefault(q => q.Name == "Пользователь")
+                        RoleId = userRole.Id
                     };
-                    AppContext.Users.Add(user);
+                    
+                    AppContext.DbContext.Users.Add(user);
+                    AppContext.SaveChanges();
                     DialogResult = true;
                 }
             }

@@ -6,62 +6,100 @@
              xmlns:local="clr-namespace:Modul_2.ViewControllers"
              mc:Ignorable="d" 
              d:DesignHeight="210" d:DesignWidth="1450">
-    <Border BorderBrush="Black" 
-        BorderThickness="1"
-        Margin="5">
-        <Grid Margin="5">
+    <Border BorderBrush="#E0E0E0" 
+            BorderThickness="1"
+            Margin="5"
+            Background="White"
+            CornerRadius="5"
+            Padding="10">
+        <Grid>
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="320"/>
                 <ColumnDefinition MinWidth="900"/>
                 <ColumnDefinition Width="200"/>
             </Grid.ColumnDefinitions>
-            <!--Левый компонент-->
-            <StackPanel Grid.Column="0"
-                    Margin="10 0 0 0">
+            
+            <!--Левый компонент - Изображение-->
+            <Border Grid.Column="0"
+                    Margin="0,0,15,0"
+                    BorderBrush="#E0E0E0"
+                    BorderThickness="1"
+                    Background="#F9F9F9"
+                    CornerRadius="3">
                 <Image Source="{Binding ImagePath}"
-                   MaxHeight="200"
-                   MaxWidth="300"/>
-            </StackPanel>
-            <!--Центральный компонент-->
-            <StackPanel Grid.Column="1">
-                <TextBlock FontWeight="Bold">
-                <Run Text="{Binding Сategory}"/>
-                <Run Text=" | "/>
-                <Run Text="{Binding Name}"/>
-                </TextBlock>
-                <TextBlock>
-                <Run Text="Описание товара: "/>
-                <Run Text="{Binding Description}"/>
-                </TextBlock>
-                <TextBlock>
-                <Run Text="Производитель: "/>
-                <Run Text="{Binding Manufacturer}"/>
-                </TextBlock>
-                <TextBlock>
-                <Run Text="Поставщик: "/>
-                <Run Text="{Binding Supplier}"/>
-                </TextBlock>
-                <TextBlock>
-                    <Run Text="Цена: "/>
-                    <Run Name="BoxPrice" Text="{Binding Price}"/>
-                    <Run Name="BoxNewPrice"/>
-                </TextBlock>
-                <TextBlock>
-                <Run Text="Единицы измерения: "/>
-                <Run Text="{Binding Unit}"/>
-                </TextBlock>
-                <TextBlock Name="BoxCount">
-                <Run Text="Количество на складе: "/>
-                <Run Text="{Binding Count}"/>
-                </TextBlock>
-            </StackPanel>
-            <!--Правый компонент-->
-            <Grid Name="BoxDiscont" Grid.Column="2">
-                <TextBlock Text="{Binding Discount}"
-                       FontSize="30"
-                       HorizontalAlignment="Center" 
+                       MaxHeight="200"
+                       MaxWidth="300"
+                       Stretch="Uniform"
+                       HorizontalAlignment="Center"
                        VerticalAlignment="Center"/>
-            </Grid>
+            </Border>
+            
+            <!--Центральный компонент - Информация о товаре-->
+            <StackPanel Grid.Column="1" Margin="5,0">
+                <TextBlock FontWeight="Bold" FontSize="16" Margin="0,0,0,8">
+                    <Run Text="{Binding Сategory}"/>
+                    <Run Text=" | "/>
+                    <Run Text="{Binding Name}"/>
+                </TextBlock>
+                
+                <TextBlock Margin="0,0,0,5" TextWrapping="Wrap" Foreground="#666666">
+                    <Run Text="Описание: " FontWeight="SemiBold"/>
+                    <Run Text="{Binding Description}"/>
+                </TextBlock>
+                
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Foreground="#666666">
+                        <Run Text="Производитель: " FontWeight="SemiBold"/>
+                        <Run Text="{Binding Manufacturer}"/>
+                    </TextBlock>
+                    <TextBlock Margin="20,0,0,0" Foreground="#666666">
+                        <Run Text="Поставщик: " FontWeight="SemiBold"/>
+                        <Run Text="{Binding Supplier}"/>
+                    </TextBlock>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
+                    <TextBlock Foreground="#666666">
+                        <Run Text="Единица измерения: " FontWeight="SemiBold"/>
+                        <Run Text="{Binding Unit}"/>
+                    </TextBlock>
+                    <TextBlock Name="BoxCount" Margin="20,0,0,0" Foreground="#666666">
+                        <Run Text="На складе: " FontWeight="SemiBold"/>
+                        <Run Text="{Binding Count}"/>
+                    </TextBlock>
+                </StackPanel>
+                
+                <StackPanel Orientation="Horizontal" Margin="0,5,0,0">
+                    <TextBlock FontSize="18" FontWeight="Bold" VerticalAlignment="Center">
+                        <Run Text="Цена: "/>
+                        <Run Name="BoxPrice" Text="{Binding Price, StringFormat={}{0:F2} ₽}"/>
+                    </TextBlock>
+                    <TextBlock Name="BoxNewPrice" FontSize="16" Foreground="#4CAF50" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                </StackPanel>
+            </StackPanel>
+            
+            <!--Правый компонент - Скидка-->
+            <Border Grid.Column="2"
+                    Name="BoxDiscont"
+                    Background="#FFC107"
+                    CornerRadius="50"
+                    Width="120"
+                    Height="120"
+                    HorizontalAlignment="Center"
+                    VerticalAlignment="Center">
+                <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center">
+                    <TextBlock Text="СКИДКА"
+                               FontSize="12"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+                    <TextBlock Text="{Binding Discount, StringFormat={}{0}%}"
+                               FontSize="36"
+                               FontWeight="Bold"
+                               Foreground="White"
+                               HorizontalAlignment="Center"/>
+                </StackPanel>
+            </Border>
         </Grid>
     </Border>
 </UserControl>
