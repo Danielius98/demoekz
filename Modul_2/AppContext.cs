@@ -1,5 +1,6 @@
 ﻿using Modul_2.Data;
 using Modul_2.Models;
+using Modul_2.Models.Users;
 using Microsoft.EntityFrameworkCore;
 
 namespace Modul_2
@@ -21,11 +22,21 @@ namespace Modul_2
             }
         }
 
-        public static List<Role> Roles => DbContext.Roles.ToList();
+        public static List<Role> Roles => DbContext.Roles.AsNoTracking().ToList();
         
-        public static List<User> Users => DbContext.Users.Include(u => u.Role).ToList();
+        public static List<User> Users => DbContext.Users
+            .Include(u => u.Role)
+            .AsNoTracking()
+            .ToList();
         
-        public static List<Product> Products => DbContext.Products.ToList();
+        public static List<Product> Products => DbContext.Products
+            .Include(p => p.Name)
+            .Include(p => p.Сategory)
+            .Include(p => p.Manufacturer)
+            .Include(p => p.Supplier)
+            .Include(p => p.Unit)
+            .AsNoTracking()
+            .ToList();
 
         public static void SaveChanges()
         {

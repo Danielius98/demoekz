@@ -1,4 +1,7 @@
-﻿using Modul_2.Models;
+﻿using Modul_2.Data;
+using Modul_2.Models.Users;
+using Microsoft.EntityFrameworkCore;
+using System.Linq;
 using System.Windows;
 
 namespace Modul_2.Windows
@@ -8,14 +11,32 @@ namespace Modul_2.Windows
         public AuthWindow()
         {
             InitializeComponent();
+            try
+            {
+                // Инициализируем БД при первом обращении к AppContext.DbContext
+                // Это гарантирует, что база данных создана и заполнена начальными данными
+                _ = AppContext.DbContext;
+            }
+            catch (System.Exception ex)
+            {
+                // Если произошла ошибка при инициализации БД, показываем сообщение
+                MessageBox.Show($"Ошибка при инициализации базы данных: {ex.Message}\n\nДетали: {ex.InnerException?.Message}", 
+                    "Ошибка инициализации", 
+                    MessageBoxButton.OK, 
+                    MessageBoxImage.Error);
+            }
         }
+        
         private void ButtonAuth(object sender, RoutedEventArgs e)
         {
             if(!string.IsNullOrWhiteSpace(BoxLogin.Text) &&
                 !string.IsNullOrWhiteSpace(BoxPass.Text))
             {
-                User? user = AppContext.Users.FirstOrDefault(q => q.Login == BoxLogin.Text &&
-                q.Password == BoxPass.Text);
+                // Используем AppContext.DbContext с правильной инициализацией
+                User? user = AppContext.DbContext.Users
+                    .Include(u => u.Role)
+                    .FirstOrDefault(q => q.Login == BoxLogin.Text &&
+                    q.Password == BoxPass.Text);
                 if (user != null)
                 {
                     MainWindow main = new MainWindow(user);

@@ -37,9 +37,9 @@
             <!--Центральный компонент - Информация о товаре-->
             <StackPanel Grid.Column="1" Margin="5,0">
                 <TextBlock FontWeight="Bold" FontSize="16" Margin="0,0,0,8">
-                    <Run Text="{Binding Сategory}"/>
+                    <Run Text="{Binding Сategory.Name}"/>
                     <Run Text=" | "/>
-                    <Run Text="{Binding Name}"/>
+                    <Run Text="{Binding Name.Name}"/>
                 </TextBlock>
                 
                 <TextBlock Margin="0,0,0,5" TextWrapping="Wrap" Foreground="#666666">
@@ -50,18 +50,18 @@
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                     <TextBlock Foreground="#666666">
                         <Run Text="Производитель: " FontWeight="SemiBold"/>
-                        <Run Text="{Binding Manufacturer}"/>
+                        <Run Text="{Binding Manufacturer.Name}"/>
                     </TextBlock>
                     <TextBlock Margin="20,0,0,0" Foreground="#666666">
                         <Run Text="Поставщик: " FontWeight="SemiBold"/>
-                        <Run Text="{Binding Supplier}"/>
+                        <Run Text="{Binding Supplier.Name}"/>
                     </TextBlock>
                 </StackPanel>
                 
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,5">
                     <TextBlock Foreground="#666666">
                         <Run Text="Единица измерения: " FontWeight="SemiBold"/>
-                        <Run Text="{Binding Unit}"/>
+                        <Run Text="{Binding Unit.Name}"/>
                     </TextBlock>
                     <TextBlock Name="BoxCount" Margin="20,0,0,0" Foreground="#666666">
                         <Run Text="На складе: " FontWeight="SemiBold"/>

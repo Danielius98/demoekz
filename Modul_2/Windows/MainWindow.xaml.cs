@@ -1,4 +1,5 @@
 ﻿using Modul_2.Models;
+using Modul_2.Models.Users;
 using Modul_2.ViewControllers;
 using Modul_2.Windows;
 using System;
@@ -76,19 +77,20 @@ namespace Modul_2
         {
             ComboSuppliers.Items.Clear();
             ComboSuppliers.Items.Add(new ComboBoxItem { Content = "Все поставщики" });
-            
-            var suppliers = AppContext.DbContext.Products
-                .Where(p => !string.IsNullOrWhiteSpace(p.Supplier))
-                .Select(p => p.Supplier)
-                .Distinct()
-                .OrderBy(s => s)
+
+            var supplierNames = AppContext.DbContext.Suppliers
+                .AsEnumerable()
+                .Select(s => s.Name)
+                .Where(name => !string.IsNullOrWhiteSpace(name))
+                .Distinct(StringComparer.OrdinalIgnoreCase)
+                .OrderBy(name => name, StringComparer.OrdinalIgnoreCase)
                 .ToList();
-            
-            foreach (var supplier in suppliers)
+
+            foreach (var supplierName in supplierNames)
             {
-                ComboSuppliers.Items.Add(new ComboBoxItem { Content = supplier });
+                ComboSuppliers.Items.Add(new ComboBoxItem { Content = supplierName });
             }
-            
+
             ComboSuppliers.SelectedIndex = 0;
         }
 
@@ -105,22 +107,22 @@ namespace Modul_2
             // Поиск
             if (!string.IsNullOrWhiteSpace(BoxFind.Text))
             {
-                var searchTerm = BoxFind.Text.ToLower();
+                var searchTerm = BoxFind.Text.Trim();
                 filteredProducts = filteredProducts.Where(p =>
-                    (!string.IsNullOrEmpty(p.Name) && p.Name.ToLower().Contains(searchTerm)) ||
-                    (!string.IsNullOrEmpty(p.Сategory) && p.Сategory.ToLower().Contains(searchTerm)) ||
-                    (!string.IsNullOrEmpty(p.Description) && p.Description.ToLower().Contains(searchTerm)) ||
-                    (!string.IsNullOrEmpty(p.Manufacturer) && p.Manufacturer.ToLower().Contains(searchTerm)) ||
-                    (!string.IsNullOrEmpty(p.Supplier) && p.Supplier.ToLower().Contains(searchTerm)) ||
-                    (!string.IsNullOrEmpty(p.SKU) && p.SKU.ToLower().Contains(searchTerm)));
+                    ContainsText(p.Name?.Name, searchTerm) ||
+                    ContainsText(p.Сategory?.Name, searchTerm) ||
+                    ContainsText(p.Description, searchTerm) ||
+                    ContainsText(p.Manufacturer?.Name, searchTerm) ||
+                    ContainsText(p.Supplier?.Name, searchTerm));
             }
 
             // Фильтр по поставщику
             if (ComboSuppliers.SelectedItem is ComboBoxItem selectedSupplier && 
-                selectedSupplier.Content.ToString() != "Все поставщики")
+                selectedSupplier.Content is string supplierName &&
+                supplierName != "Все поставщики")
             {
                 filteredProducts = filteredProducts.Where(p => 
-                    p.Supplier == selectedSupplier.Content.ToString());
+                    string.Equals(p.Supplier?.Name, supplierName, StringComparison.OrdinalIgnoreCase));
             }
 
             // Сортировка
@@ -270,6 +272,12 @@ namespace Modul_2
         private void ComboSuppliers_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ApplyFiltersAndSort();
+        }
+
+        private static bool ContainsText(string? source, string term)
+        {
+            return !string.IsNullOrEmpty(source) &&
+                   source.Contains(term, StringComparison.OrdinalIgnoreCase);
         }
     }
 }

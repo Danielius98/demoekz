@@ -3,32 +3,30 @@
     public class Product
     {
         public int Id { get; set; }
-        /// <summary>
-        /// Артикул
-        /// </summary>
-        public string SKU { get; set; } = string.Empty;
-        public string Name { get; set; } = string.Empty;
-        /// <summary>
-        /// единица измерения
-        /// </summary>
-        public string Unit { get; set; } = string.Empty;
+        
+        // Внешние ключи
+        public int NameId { get; set; }
+        public int UnitId { get; set; }
+        public int SupplierId { get; set; }
+        public int ManufacturerId { get; set; }
+        public int СategoryId { get; set; }
+        
+        // Навигационные свойства
+        public NameProduct Name { get; set; } = null!;
+        public UnitProduct Unit { get; set; } = null!;
+        public Supplier Supplier { get; set; } = null!;
+        public Manufacturer Manufacturer { get; set; } = null!;
+        public СategoryProduct Сategory { get; set; } = null!;
+        
         public double Price { get; set; } = 0.0;
-        /// <summary>
-        /// поставщик
-        /// </summary>
-        public string Supplier { get; set; } = string.Empty;
-        /// <summary>
-        /// Производитель
-        /// </summary>
-        public string Manufacturer { get; set; } = string.Empty;
-        public string Сategory { get; set; } = string.Empty;
         public int Discount { get; set; } = 0;
         public int Count { get; set; } = 0;
         public string Description { get; set; } = string.Empty;
         public string ImagePath { get; set; } = @"../Images/Dafaults/picture.png";
+        
         public override string ToString()
         {
-            return $"{Id} - {Name} - {Price}";
+            return $"{Id} - {Name?.Name ?? "N/A"} - {Price}";
         }
     }
 }

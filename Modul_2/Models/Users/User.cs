@@ -1,4 +1,4 @@
-﻿namespace Modul_2.Models
+﻿namespace Modul_2.Models.Users
 {
     public class User
     {
